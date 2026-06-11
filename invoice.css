@@ -1,0 +1,404 @@
+/* ================================
+   INVOICE BUILDER - invoice.css
+   Day 4-5
+================================ */
+
+/* MAIN LAYOUT - TWO COLUMNS */
+.builder-wrapper {
+    display: flex;
+    gap: 30px;
+    padding: 30px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+/* LEFT PANEL - FORM */
+.form-panel {
+    flex: 1;
+    min-width: 0;
+}
+
+/* EACH SECTION BOX */
+.form-section {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.form-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0F172A;
+}
+
+.step-num {
+    background: #0D9488;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* TYPE SELECTOR BUTTONS */
+.type-selector {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.type-btn {
+    padding: 8px 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #F8FAFC;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    color: #0F172A;
+}
+
+.type-btn:hover {
+    border-color: #0D9488;
+    color: #0D9488;
+}
+
+.type-btn.active {
+    background: #0D9488;
+    color: white;
+    border-color: #0D9488;
+}
+
+/* FORM GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #0F172A;
+    background: #FAFAFA;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #0D9488;
+    background: #ffffff;
+}
+
+/* ITEMS TABLE */
+.items-table {
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.items-header {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1.5fr 1.5fr 40px;
+    background: #F1F5F9;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1.5fr 1.5fr 40px;
+    padding: 8px 14px;
+    border-top: 1px solid #F1F5F9;
+    align-items: center;
+    gap: 8px;
+}
+
+.item-row input {
+    padding: 7px 10px;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.item-row input:focus {
+    border-color: #0D9488;
+}
+
+.item-total {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0D9488;
+}
+
+.btn-del {
+    background: none;
+    border: none;
+    color: #EF4444;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+}
+
+.btn-add-item {
+    background: #F0FDFA;
+    color: #0D9488;
+    border: 1px dashed #0D9488;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.btn-add-item:hover {
+    background: #CCFBF1;
+}
+
+/* ACTION BUTTONS */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background 0.2s;
+}
+
+.btn-whatsapp:hover {
+    background: #1ebe5d;
+}
+
+/* RIGHT PANEL - PREVIEW */
+.preview-panel {
+    width: 420px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    position: sticky;
+    top: 80px;
+}
+
+.preview-sticky {
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+}
+
+.preview-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* THE ACTUAL INVOICE PREVIEW */
+.invoice-preview {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 30px;
+    font-size: 13px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.inv-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #0D9488;
+}
+
+.inv-business-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 4px;
+}
+
+.inv-business-info {
+    font-size: 11px;
+    color: #64748B;
+    line-height: 1.6;
+}
+
+.inv-meta {
+    text-align: right;
+}
+
+.inv-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0D9488;
+    letter-spacing: 2px;
+}
+
+.inv-number {
+    font-size: 13px;
+    color: #0F172A;
+    font-weight: 600;
+}
+
+.inv-date {
+    font-size: 11px;
+    color: #64748B;
+}
+
+.inv-client {
+    margin-bottom: 20px;
+    background: #F8FAFC;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.inv-client-label {
+    font-size: 11px;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.inv-client-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.inv-client-phone {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.inv-table th {
+    background: #F1F5F9;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 11px;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.inv-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 12px;
+}
+
+.inv-totals-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.inv-totals {
+    width: 220px;
+}
+.inv-totals-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+.inv-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 12px;
+    color: #475569;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.inv-total-row.grand-total {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0D9488;
+    border-bottom: none;
+    padding-top: 8px;
+}
+
+.inv-notes {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #E2E8F0;
+    font-size: 12px;
+    color: #64748B;
+    font-style: italic;
+}
+
+.inv-footer-watermark {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 10px;
+    color: #CBD5E1;
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Invoice - InvoiceFree</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="invoice.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-file-invoice"></i>
+            InvoiceFree
+        </div>
+        <nav class="nav">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#"><i class="fa-solid fa-user"></i> Login</a>
+        </nav>
+    </header>
+
+    <!-- MAIN BUILDER -->
+    <div class="builder-wrapper">
+
+        <!-- LEFT — FORM -->
+        <div class="form-panel">
+
+            <!-- STEP 1 — TYPE -->
+            <div class="form-section">
+                <h2 class="form-title">
+                    <span class="step-num">1</span>
+                    Choose Invoice Type
+                </h2>
+                <div class="type-selector">
+                    <button class="type-btn active" onclick="selectType(this, 'general')">
+                        <i class="fa-solid fa-cart-shopping"></i> General
+                    </button>
+                    <button class="type-btn" onclick="selectType(this, 'doctor')">
+                        <i class="fa-solid fa-stethoscope"></i> Doctor
+                    </button>
+                    <button class="type-btn" onclick="selectType(this, 'restaurant')">
+                        <i class="fa-solid fa-utensils"></i> Restaurant
+                    </button>
+                    <button class="type-btn" onclick="selectType(this, 'shop')">
+                        <i class="fa-solid fa-mobile-screen"></i> Mobile Shop
+                    </button>
+                    <button class="type-btn" onclick="selectType(this, 'freelancer')">
+                        <i class="fa-solid fa-briefcase"></i> Freelancer
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2 — BUSINESS -->
+            <div class="form-section">
+                <h2 class="form-title">
+                    <span class="step-num">2</span>
+                    Your Business Details
+                </h2>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>Business / Clinic / Shop Name</label>
+                        <input type="text" id="businessName"
+                               placeholder="e.g. Al Noor Clinic"
+                               oninput="updatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="businessPhone"
+                               placeholder="+971 50 000 0000"
+                               oninput="updatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>Email (optional)</label>
+                        <input type="email" id="businessEmail"
+                               placeholder="info@business.com"
+                               oninput="updatePreview()">
+                    </div>
+                    <div class="form-group full">
+                        <label>Address</label>
+                        <input type="text" id="businessAddress"
+                               placeholder="Dubai, UAE"
+                               oninput="updatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>Logo (optional)</label>
+                        <input type="file" id="logoUpload"
+                               accept="image/*"
+                               onchange="uploadLogo(this)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3 — CLIENT -->
+            <div class="form-section">
+                <h2 class="form-title">
+                    <span class="step-num">3</span>
+                    Client / Customer Details
+                </h2>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>Client Name</label>
+                        <input type="text" id="clientName"
+                               placeholder="e.g. Ahmed Mohamed"
+                               oninput="updatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>Client Phone</label>
+                        <input type="text" id="clientPhone"
+                               placeholder="+971 55 000 0000"
+                               oninput="updatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>Invoice Date</label>
+                        <input type="date" id="invoiceDate"
+                               oninput="updatePreview()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4 — ITEMS -->
+            <div class="form-section">
+                <h2 class="form-title">
+                    <span class="step-num">4</span>
+                    Invoice Items
+                </h2>
+                <div class="items-table">
+                    <div class="items-header">
+                        <span class="col-desc">Description</span>
+                        <span class="col-qty">Qty</span>
+                        <span class="col-price">Price</span>
+                        <span class="col-total">Total</span>
+                        <span class="col-del"></span>
+                    </div>
+                    <div id="itemsList"></div>
+                </div>
+                <button class="btn-add-item" onclick="addItem()">
+                    <i class="fa-solid fa-plus"></i> Add Item
+                </button>
+            </div>
+
+            <!-- STEP 5 — TAX -->
+            <div class="form-section">
+                <h2 class="form-title">
+                    <span class="step-num">5</span>
+                    Tax & Discount
+                </h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Currency — Tax auto sets</label>
+                        <select id="currency" onchange="onCurrencyChange()">
+                            <option value="AED">AED — UAE Dirham (VAT 5%)</option>
+                            <option value="USD">USD — US Dollar (No VAT)</option>
+                            <option value="SAR">SAR — Saudi Riyal (VAT 15%)</option>
+                            <option value="PKR">PKR — Pakistani Rupee (Tax 18%)</option>
+                            <option value="INR">INR — Indian Rupee (GST 18%)</option>
+                            <option value="EUR">EUR — Euro (VAT 20%)</option>
+                            <option value="GBP">GBP — British Pound (VAT 20%)</option>
+                            <option value="BDT">BDT — Bangladeshi Taka (VAT 15%)</option>
+                            <option value="EGP">EGP — Egyptian Pound (VAT 14%)</option>
+                            <option value="TRY">TRY — Turkish Lira (VAT 20%)</option>
+                            <option value="QAR">QAR — Qatari Riyal (No VAT)</option>
+                            <option value="KWD">KWD — Kuwaiti Dinar (No VAT)</option>
+                            <option value="OMR">OMR — Omani Rial (VAT 5%)</option>
+                            <option value="BHD">BHD — Bahraini Dinar (VAT 10%)</option>
+                            <option value="MYR">MYR — Malaysian Ringgit (SST 8%)</option>
+                            <option value="IDR">IDR — Indonesian Rupiah (VAT 11%)</option>
+                        </select>
+                        <small id="currencyHint" style="color:#0D9488; font-size:12px; margin-top:4px; display:block;">
+                            د.إ — UAE Dirham
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label>VAT / Tax %</label>
+                        <input type="number" id="vatRate"
+                               value="5" min="0" max="100"
+                               oninput="calculate()">
+                    </div>
+                    <div class="form-group">
+                        <label>Discount %</label>
+                        <input type="number" id="discountRate"
+                               value="0" min="0" max="100"
+                               oninput="calculate()">
+                    </div>
+                    <div class="form-group">
+                        <label>Notes (optional)</label>
+                        <input type="text" id="invoiceNotes"
+                               placeholder="Thank you for your business!"
+                               oninput="updatePreview()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="form-actions">
+                <button class="btn-main" onclick="printInvoice()">
+                    <i class="fa-solid fa-print"></i> Print Invoice
+                </button>
+                <button class="btn-second" onclick="downloadPDF()">
+                    <i class="fa-solid fa-file-pdf"></i> Download PDF
+                </button>
+                <button class="btn-whatsapp" onclick="shareWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Share WhatsApp
+                </button>
+            </div>
+
+        </div>
+
+        <!-- RIGHT — LIVE PREVIEW -->
+        <div class="preview-panel">
+            <div class="preview-sticky">
+                <div class="preview-label">
+                    <i class="fa-solid fa-eye"></i> Live Preview
+                </div>
+
+                <div class="invoice-preview" id="invoicePreview">
+
+                    <div class="inv-header">
+                        <div class="inv-business">
+                            <img id="previewLogo" src=""
+                                 style="display:none; height:50px; margin-bottom:8px;">
+                            <div class="inv-business-name" id="previewBusinessName">
+                                Your Business Name
+                            </div>
+                            <div class="inv-business-info" id="previewBusinessInfo">
+                                Phone • Email • Address
+                            </div>
+                        </div>
+                        <div class="inv-meta">
+                            <div class="inv-title">INVOICE</div>
+                            <div class="inv-number" id="previewInvNumber">#INV-000001</div>
+                            <div class="inv-date" id="previewDate">Date: —</div>
+                        </div>
+                    </div>
+
+                    <div class="inv-client">
+                        <div class="inv-client-label">Bill To:</div>
+                        <div class="inv-client-name" id="previewClientName">Client Name</div>
+                        <div class="inv-client-phone" id="previewClientPhone"></div>
+                    </div>
+
+                    <table class="inv-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewItems">
+                            <tr>
+                                <td colspan="4" style="text-align:center; color:#94A3B8; padding:20px">
+                                    Add items to see preview
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- TOTALS — RIGHT ALIGNED -->
+                    <div style="display:flex; justify-content:flex-end; margin-top:15px;">
+                        <div style="width:220px;">
+                            <div class="inv-total-row">
+                                <span>Subtotal</span>
+                                <span id="previewSubtotal">0.00</span>
+                            </div>
+                            <div class="inv-total-row">
+                                <span>Discount</span>
+                                <span id="previewDiscount">- 0.00</span>
+                            </div>
+                            <div class="inv-total-row">
+                                <span id="vatLabel">VAT (5%)</span>
+                                <span id="previewVat">0.00</span>
+                            </div>
+                            <div class="inv-total-row grand-total">
+                                <span>Total Due</span>
+                                <span id="previewTotal">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inv-notes" id="previewNotes">
+                        Thank you for your business!
+                    </div>
+
+                    <div class="inv-footer-watermark">
+                        Created free at InvoiceFree.app
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
