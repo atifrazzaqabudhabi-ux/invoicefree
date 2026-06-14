@@ -1,0 +1,85 @@
+@media print {
+
+    /* HIDE EVERYTHING */
+    header,
+    .form-panel,
+    .preview-label,
+    .preview-sticky > .preview-label {
+        display: none !important;
+    }
+
+    /* RESET BODY */
+    body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* SHOW ONLY INVOICE */
+    .builder-wrapper {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .preview-panel {
+        width: 100% !important;
+        position: static !important;
+    }
+
+    .preview-sticky {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .invoice-preview {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 20px !important;
+        width: 100% !important;
+    }
+
+    /* KEEP COLORS */
+    .inv-title {
+        color: #0D9488 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .inv-header {
+        border-bottom: 2px solid #0D9488 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .grand-total span {
+        color: #0D9488 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .inv-table th {
+        background: #F1F5F9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .inv-client {
+        background: #F8FAFC !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* HIDE WATERMARK */
+    .inv-footer-watermark {
+        display: none !important;
+    }
+
+    /* PAGE SETTINGS */
+    @page {
+        margin: 10mm;
+        size: A4 portrait;
+    }
+}

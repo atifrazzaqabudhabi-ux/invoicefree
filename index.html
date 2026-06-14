@@ -73,16 +73,25 @@
             InvoiceFree
         </div>
         <nav class="nav">
+    <!-- LANGUAGE SWITCHER -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" id="lang_en" onclick="applyLanguage('en')">EN</button>
+        <button class="lang-btn" id="lang_ar" onclick="applyLanguage('ar')">ع</button>
+        <button class="lang-btn" id="lang_ur" onclick="applyLanguage('ur')">اردو</button>
+        <button class="lang-btn" id="lang_hi" onclick="applyLanguage('hi')">हि</button>
+    </div>
             <a href="index.html">
-                <i class="fa-solid fa-house"></i> Home
-            </a>
-            <a href="invoice.html">
-                <i class="fa-solid fa-plus"></i> Create Invoice
-            </a>
-            <a href="#">
-                <i class="fa-solid fa-user"></i> Login
-            </a>
-        </nav>
+    <i class="fa-solid fa-house"></i> 
+    <span id="nav_home">Home</span>
+</a>
+<a href="invoice.html">
+    <i class="fa-solid fa-plus"></i> 
+    <span id="nav_create">Create Invoice</span>
+</a>
+<a href="#">
+    <i class="fa-solid fa-user"></i> 
+    <span id="nav_login">Login</span>
+</a>
     </header>
 
     <!-- HERO SECTION -->
@@ -227,7 +236,63 @@
         </div>
         <p class="footer-copy">© 2026 InvoiceFree. Made with ❤️ for small businesses.</p>
     </footer>
+<!-- INTRO POPUP -->
+<div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box">
 
+        <!-- CLOSE BUTTON -->
+        <button class="popup-close" onclick="closePopup()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- SLIDE 1 -->
+        <div class="popup-slide active" id="slide1">
+            <div class="popup-icon">🧾</div>
+            <h2>Welcome to InvoiceFree!</h2>
+            <p>Create 100% free professional invoices for your business — no signup, no payment, no limits.</p>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="popup-slide" id="slide2">
+            <div class="popup-icon">⚡</div>
+            <h2>Works For Everyone</h2>
+            <p>Doctor, restaurant, mobile shop, freelancer — every business type has its own smart invoice template.</p>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="popup-slide" id="slide3">
+            <div class="popup-icon">🧮</div>
+            <h2>Auto VAT Calculator</h2>
+            <p>Just add your items and prices — VAT, discount and total are calculated automatically. No math needed!</p>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="popup-slide" id="slide4">
+            <div class="popup-icon">💾</div>
+            <h2>Save & Share Free</h2>
+            <p>Login to save all your invoices forever. Share to WhatsApp, download PDF, or print in one click!</p>
+        </div>
+
+        <!-- DOTS -->
+        <div class="popup-dots">
+            <span class="dot active" id="dot1"></span>
+            <span class="dot" id="dot2"></span>
+            <span class="dot" id="dot3"></span>
+            <span class="dot" id="dot4"></span>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="popup-buttons">
+            <button class="popup-btn-skip" onclick="closePopup()">
+                Skip
+            </button>
+            <button class="popup-btn-next" id="popupNextBtn" onclick="nextSlide()">
+                Next <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </div>
+</div>
     <script src="app.js"></script>
 
 </body>
